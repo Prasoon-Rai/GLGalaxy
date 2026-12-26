@@ -1,12 +1,10 @@
 #include <iostream>
 #include <SDL2/SDL.h>
 #include <glad/glad.h>
+#include "globals.h++"
 
-int ScreenWidth = 640;
-int ScreenHeight = 480;
 SDL_Window*     GraphicsApplicationWindow = nullptr;
 SDL_GLContext   OpenGLContext = nullptr;
-bool Quit = false;
 
 void InitializeProgram() {
     if (SDL_Init(SDL_INIT_VIDEO) < 0) {
@@ -20,7 +18,7 @@ void InitializeProgram() {
     SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
     SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 24);
 
-    GraphicsApplicationWindow = SDL_CreateWindow("Learn OpenGL", 0, 0, ScreenWidth, ScreenHeight, SDL_WINDOW_OPENGL);
+    GraphicsApplicationWindow = SDL_CreateWindow("GL Galaxy", 0, 0, ScreenWidth, ScreenHeight, SDL_WINDOW_OPENGL);
 
     if (GraphicsApplicationWindow == nullptr) {
         std::cout << "The graphics application window did not setup." << std::endl;

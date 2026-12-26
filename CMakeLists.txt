@@ -9,6 +9,9 @@ add_executable(GLGalaxy
         main.cpp
         src/glad.c
         src/glad.c
+        globals.h++
+        Drawing.cpp
+        Drawing.h++
 )
 
 target_include_directories(GLGalaxy PRIVATE
