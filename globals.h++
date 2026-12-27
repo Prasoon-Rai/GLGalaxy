@@ -11,5 +11,4 @@ inline float ScreenHeight = 480.0f;
 inline bool Quit = false;
 
 
-
 #endif //GLGALAXY_GLOBALS_H

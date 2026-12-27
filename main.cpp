@@ -3,6 +3,9 @@
 #include <glad/glad.h>
 #include "globals.h++"
 
+#include "BackgroundStarts.h++"
+#include "shaders/handeling/Shader.h++"
+
 SDL_Window*     GraphicsApplicationWindow = nullptr;
 SDL_GLContext   OpenGLContext = nullptr;
 
@@ -43,9 +46,16 @@ void Input() {
     }
 }
 
-void MainLoop() {
+void MainLoop(const BackgroundStars& background, const Shader& backgroundShader) {
+    glEnable(GL_PROGRAM_POINT_SIZE);
     while (!Quit) {
         Input();
+
+        glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+        background.Draw(backgroundShader);
+
         SDL_GL_SwapWindow(GraphicsApplicationWindow);
         SDL_Delay(16);
     }
@@ -53,5 +63,19 @@ void MainLoop() {
 
 int main() {
     InitializeProgram();
-    MainLoop();
+    {
+        Shader backgroundShader(
+            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/backgroundVert.glsl",
+            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/backgroundFrag.glsl"
+        );
+
+        BackgroundStars background(1000, 0.02f);
+
+        MainLoop(background, backgroundShader);
+    }
+    SDL_GL_DeleteContext(OpenGLContext);
+    SDL_DestroyWindow(GraphicsApplicationWindow);
+    SDL_Quit();
+
+    return 0;
 }
