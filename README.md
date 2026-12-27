@@ -24,3 +24,4 @@ Day 2 (27/12/2026):
 
 Now upon running the program we can see a sky full of background stars:
 
+<img width="631" height="511" alt="Screenshot 2026-12-27 at 4 49 24 PM" src="https://github.com/user-attachments/assets/17ce0e53-739d-4d8f-be5d-24566ac34046" />
