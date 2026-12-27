@@ -12,5 +12,15 @@ Day 1 (26/12/2026):
 
 1) Set up the project structure and initialized OpenGL context using SDL2. Implemented basic window creation and event handling.
 
-2) Made a new _GenerateRandomPointCoordinates_ function which generates random 2 dimension vectors to help draw background stars. 
+2) Made a new ___GenerateRandomPointCoordinates___ function which generates random 2 dimension vectors to help draw background stars. 
+
+Day 2 (27/12/2026):
+
+1) Made a new ___PointMesh___ class with associated functions to create a mesh of points to represent stars and other  objects in the galaxy. Implemented basic rendering of the point mesh using OpenGL.
+
+2) Made a new ___BackgroundStars___ class which uses the ___PointMesh___ class to create a background of stars for the galaxy simulation. Implemented basic rendering of the background stars using OpenGL.
+
+3) Made a new ___Shader___ class which handles the loading, compiling, and linking of vertex and fragment shaders. Implemented basic shader functionality for rendering the point mesh and background stars.
+
+Now upon running the program we can see a sky full of background stars:
 
