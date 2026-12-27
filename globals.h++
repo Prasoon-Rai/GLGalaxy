@@ -10,5 +10,8 @@ inline float ScreenHeight = 480.0f;
 
 inline bool Quit = false;
 
+// Background variables
+inline int backgroundStarCount = 1700;
+inline float backgroundStarMinDistance = 0.02f;
 
 #endif //GLGALAXY_GLOBALS_H

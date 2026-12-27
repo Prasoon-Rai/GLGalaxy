@@ -69,7 +69,7 @@ int main() {
             "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/backgroundFrag.glsl"
         );
 
-        BackgroundStars background(1000, 0.02f);
+        BackgroundStars background(backgroundStarCount, backgroundStarMinDistance);
 
         MainLoop(background, backgroundShader);
     }
