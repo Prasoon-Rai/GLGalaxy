@@ -10,14 +10,15 @@ add_executable(GLGalaxy
         src/glad.c
         src/glad.c
         globals.h++
-        utils/Drawing.cpp
-        utils/Drawing.h++
+        utils/Point.cpp
+        utils/Point.h++
         rendering/PointMesh.cpp
         rendering/PointMesh.h++
-        BackgroundStarts.cpp
-        BackgroundStarts.h++
+        Drawing.cpp
+        Drawing.h++
         shaders/handeling/Shader.cpp
         shaders/handeling/Shader.h++
+        camera/Camera.h++
 )
 
 target_include_directories(GLGalaxy PRIVATE

@@ -8,13 +8,13 @@ I will be aiming to create a simple 3D galaxy simulation using OpenGL and C++. T
 
 ## Progress
 
-Day 1 (26/12/2026): 
+### Day 1 (26/12/2026): 
 
 1) Set up the project structure and initialized OpenGL context using SDL2. Implemented basic window creation and event handling.
 
 2) Made a new ___GenerateRandomPointCoordinates___ function which generates random 2 dimension vectors to help draw background stars. 
 
-Day 2 (27/12/2026):
+### Day 2 (27/12/2026):
 
 1) Made a new ___PointMesh___ class with associated functions to create a mesh of points to represent stars and other  objects in the galaxy. Implemented basic rendering of the point mesh using OpenGL.
 
@@ -25,3 +25,8 @@ Day 2 (27/12/2026):
 Now upon running the program we can see a sky full of background stars:
 
 <img width="631" height="511" alt="Screenshot 2026-12-27 at 4 49 24 PM" src="https://github.com/user-attachments/assets/17ce0e53-739d-4d8f-be5d-24566ac34046" />
+
+### Day 3 (31/12/2026):
+
+1) Added third person free roaming camera functionality, with the help of _Camera.h++_ from LearnOpenGL.com. The camera can be controlled using the WASD keys for movement and the mouse for looking around.
+
