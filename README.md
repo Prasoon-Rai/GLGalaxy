@@ -36,3 +36,4 @@ Now upon running the program we can see a sky full of background stars:
 
 Now this is what the simulation looks with random dust particles in a 3D space:
 
+<img width="640" height="510" alt="Screenshot 2026-12-31 at 1 29 18 AM" src="https://github.com/user-attachments/assets/8a6ad5c7-6616-4e6d-bbca-0599afcea104" />
