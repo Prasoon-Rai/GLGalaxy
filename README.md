@@ -8,11 +8,11 @@ I will be aiming to create a simple 3D galaxy simulation using OpenGL and C++. T
 
 ## Progress
 
-### Day 1 (26/12/2026): 
+### Day 1 (26/12/2026):
 
 1) Set up the project structure and initialized OpenGL context using SDL2. Implemented basic window creation and event handling.
 
-2) Made a new ___GenerateRandomPointCoordinates___ function which generates random 2 dimension vectors to help draw background stars. 
+2) Made a new ___GenerateRandomPointCoordinates___ function which generates random 2 dimension vectors to help draw background stars.
 
 ### Day 2 (27/12/2026):
 
@@ -41,3 +41,4 @@ Now this is what the simulation looks with random dust particles in a 3D space:
 
 Now upon using the _GenerateRandom3DPointsInCircle_ function to render the points, we get the following visual (I also changed the color of the points to RED and also shrank each point's size):
 
+<img width="2518" height="1491" alt="Screenshot 2026-12-31 at 3 11 50 AM" src="https://github.com/user-attachments/assets/fd7fd716-2b07-4606-8297-803ff2c8d0c1" />
