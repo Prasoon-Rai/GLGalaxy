@@ -50,3 +50,5 @@ Now upon using the _GenerateRandom3DPointsInCircle_ function to render the point
 2) Sent the current time from _main.c++_ to _dustVert.glsl_ in order to calculate the rotation of each dust particle. 
 
 Now here's what the simulation looks like at this stage:
+
+<img width="800" height="471" alt="ScreenRecording2026-12-31at7 45 36PM-ezgif com-optimize" src="https://github.com/user-attachments/assets/91e90b1d-ee2a-4516-8233-428eb1243f8a" />
