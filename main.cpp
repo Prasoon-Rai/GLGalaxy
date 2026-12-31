@@ -13,7 +13,7 @@ SDL_GLContext   OpenGLContext = nullptr;
 float deltaTime = 0.0f;
 float lastFrame = 0.0f;
 
-Camera camera(glm::vec3(0.0f, 0.0f, 3.0f));
+Camera camera(glm::vec3(0.0f, 2.0f, 4.0f));
 
 
 void InitializeProgram() {
