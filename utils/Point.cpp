@@ -64,3 +64,28 @@ std::vector<glm::vec3> GenerateRandom3DPointsInCircle(int count, glm::vec3 axisR
 
     return output;
 }
+
+std::vector<glm::vec3> GenerateExponentialDisk(int count, float hR, float hZ) {
+    std::vector<glm::vec3> output;
+    output.reserve(count);
+
+    for (int i = 0; i < count; i++) {
+        float u1 = glm::linearRand(1e-6f, 1.0f);
+        float u2 = glm::linearRand(1e-6f, 1.0f);
+        float u3 = glm::linearRand(1e-6f, 1.0f);
+        float v  = glm::linearRand(0.0f, 1.0f);
+
+        float r = -hR * std::log(u1 * u2);
+        float theta = 2.0f * PI * v;
+
+        float sign = (glm::linearRand(0.0f, 1.0f) < 0.5f) ? -1.0f : 1.0f;
+        float y = sign * (-hZ * std::log(u3));
+
+        float x = r * glm::cos(theta);
+        float z = r * glm::sin(theta);
+
+        output.emplace_back(x, y, z);
+    }
+
+    return output;
+}

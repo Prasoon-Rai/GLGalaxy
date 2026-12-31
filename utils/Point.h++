@@ -16,4 +16,6 @@ std::vector<glm::vec3> GenerateRandom3DPoints(int count, glm::vec3 worldMin, glm
 
 std::vector<glm::vec3> GenerateRandom3DPointsInCircle(int count, glm::vec3 axisRadius);
 
+std::vector<glm::vec3> GenerateExponentialDisk(int count, float hR, float hz);
+
 #endif //GLGALAXY_POINT_H
