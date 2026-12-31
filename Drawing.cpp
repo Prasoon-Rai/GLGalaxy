@@ -2,8 +2,8 @@
 // Created by Prasoon Rai on 27/12/26.
 //
 
-#include "BackgroundStarts.h++"
-#include "../Utils/Drawing.h++"
+#include "Drawing.h++"
+#include "utils/Point.h++"
 
 BackgroundStars::BackgroundStars(int count, float minDistance)
     : Mesh(GenerateRandomPointCoordinates(
@@ -14,6 +14,18 @@ BackgroundStars::BackgroundStars(int count, float minDistance)
     )) {}
 
 void BackgroundStars::Draw(const Shader& shader) const {
+    shader.Use();
+    Mesh.Draw();
+}
+
+DustCloud::DustCloud(int count)
+    : Mesh(GenerateRandom3DPoints(
+        count,
+        glm::vec3(-1.0f),
+        glm::vec3(1.0f)
+        )) {}
+
+void DustCloud::Draw(const Shader &shader) const {
     shader.Use();
     Mesh.Draw();
 }

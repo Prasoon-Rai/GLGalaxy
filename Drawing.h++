@@ -1,0 +1,31 @@
+//
+// Created by Prasoon Rai on 27/12/26.
+//
+
+#ifndef GLGALAXY_DRAWING_H
+#define GLGALAXY_DRAWING_H
+
+#include "rendering/PointMesh.h++"
+#include "shaders/handeling/Shader.h++"
+
+class BackgroundStars {
+public:
+    BackgroundStars(int count, float minDistance);
+
+    void Draw(const Shader& shader) const;
+
+private:
+    PointMesh Mesh;
+};
+
+class DustCloud {
+public:
+    DustCloud(int count);
+
+    void Draw(const Shader& shader) const;
+
+private:
+    PointMesh Mesh;
+};
+
+#endif //GLGALAXY_DRAWING_H
