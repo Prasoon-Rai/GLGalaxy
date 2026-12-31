@@ -41,3 +41,4 @@ Now this is what the simulation looks with random dust particles in a 3D space:
 
 Now upon using the _GenerateRandom3DPointsInCircle_ function to render the points, we get the following visual (I also changed the color of the points to RED and also shrank each point's size):
 
+<img width="2518" height="1491" alt="Screenshot 2026-12-31 at 3 11 50 AM" src="https://github.com/user-attachments/assets/fd7fd716-2b07-4606-8297-803ff2c8d0c1" />
