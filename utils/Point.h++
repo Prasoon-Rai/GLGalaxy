@@ -18,4 +18,6 @@ std::vector<glm::vec3> GenerateRandom3DPointsInCircle(int count, glm::vec3 axisR
 
 std::vector<glm::vec3> GenerateExponentialDisk(int count, float hR, float hz);
 
+std::vector<glm::vec3> GenerateSpiralDisk(int count, int number_of_arms, float spiral_twist, float particle_spread, float hR, float hZ);
+
 #endif //GLGALAXY_POINT_H
