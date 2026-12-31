@@ -54,3 +54,5 @@ Now here's what the simulation looks like at this stage:
 <img width="800" height="471" alt="ScreenRecording2026-12-31at7 45 36PM-ezgif com-optimize" src="https://github.com/user-attachments/assets/91e90b1d-ee2a-4516-8233-428eb1243f8a" />
 
 3) Added a new ___GenerateSpiralDisk___ function which helps generate the dust cloud points in a __Archimedean spiral__.
+
+This is what the dust cloud looks now:
