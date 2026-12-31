@@ -41,7 +41,7 @@ void InitializeProgram() {
         std::cout << "Glad was not initialized" << std::endl;
         exit(1);
     }
-    //SDL_SetRelativeMouseMode(SDL_TRUE);
+    SDL_SetRelativeMouseMode(SDL_TRUE);
 }
 
 void SetMatrices(GLuint program,
