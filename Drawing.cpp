@@ -19,8 +19,8 @@ void BackgroundStars::Draw(const Shader& shader) const {
 }
 
 DustCloud::DustCloud(int count)
-    : Mesh(GenerateRandom3DPointsInCircle(
-        count, glm::vec3(1.0f, 0.3f, 1.0f)
+    : Mesh(GenerateExponentialDisk(
+        count, 0.50, 0.08
         )) {}
 
 void DustCloud::Draw(const Shader &shader) const {

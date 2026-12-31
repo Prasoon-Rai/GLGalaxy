@@ -41,7 +41,7 @@ void InitializeProgram() {
         std::cout << "Glad was not initialized" << std::endl;
         exit(1);
     }
-    SDL_SetRelativeMouseMode(SDL_TRUE);
+    //SDL_SetRelativeMouseMode(SDL_TRUE);
 }
 
 void SetMatrices(GLuint program,
@@ -112,6 +112,10 @@ void MainLoop(const BackgroundStars& background, const Shader& backgroundShader,
         background.Draw(backgroundShader); // Drawing background stars
 
         dustShader.Use();
+
+        // Send the current frame over to the vertex shader
+        glUniform1f(glGetUniformLocation(dustShader.ID, "currentTime"), currentFrame);
+
         SetMatrices(dustShader.ID, model, view, projection);
         dust.Draw(dustShader); // Drawing dust
 
