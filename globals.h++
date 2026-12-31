@@ -5,6 +5,8 @@
 #ifndef GLGALAXY_GLOBALS_H
 #define GLGALAXY_GLOBALS_H
 
+#include <glm/glm.hpp>
+
 inline float ScreenWidth = 640.0f;
 inline float ScreenHeight = 480.0f;
 
@@ -13,5 +15,10 @@ inline bool Quit = false;
 // Background variables
 inline int backgroundStarCount = 1700;
 inline float backgroundStarMinDistance = 0.02f;
+
+// Dust variables
+inline int dustCount = 600;
+
+inline glm::mat4 model(1.0f);
 
 #endif //GLGALAXY_GLOBALS_H

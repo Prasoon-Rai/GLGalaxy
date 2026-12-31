@@ -10,6 +10,8 @@
 
 class Shader {
 public:
+    GLuint ID = 0;
+
     Shader(const std::string& vertexPath,
            const std::string& fragmentPath);
 
@@ -21,8 +23,6 @@ public:
     void Use() const;
 
 private:
-    GLuint ID = 0;
-
     GLuint CompileShader(GLuint type, const std::string& source);
     GLuint CreateShaderProgram(const std::string& vs, const std::string& fs);
     std::string LoadShaderAsString(const std::string& filename);

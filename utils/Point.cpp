@@ -2,7 +2,7 @@
 // Created by Prasoon Rai on 26/12/26.
 //
 
-#include "Drawing.h++"
+#include "Point.h++"
 
 std::vector<glm::vec2> GenerateRandomPointCoordinates(int number_of_point, float min_distance, glm::vec2 world_min, glm::vec2 world_max) {
     std::vector<glm::vec2> output; // the output vector
@@ -25,4 +25,15 @@ std::vector<glm::vec2> GenerateRandomPointCoordinates(int number_of_point, float
         }
     }
     return output;
+}
+
+std::vector<glm::vec3> GenerateRandom3DPoints(int count, glm::vec3 worldMin, glm::vec3 worldMax) {
+    std::vector<glm::vec3> points;
+    points.reserve(count);
+
+    for (int i = 0; i < count; i++) {
+        points.push_back(glm::linearRand(worldMin, worldMax));
+    }
+
+    return points;
 }

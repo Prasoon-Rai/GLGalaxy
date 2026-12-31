@@ -31,3 +31,5 @@ Now upon running the program we can see a sky full of background stars:
 1) Added third person free roaming camera functionality, with the help of _Camera.h++_ from LearnOpenGL.com. The camera can be controlled using the WASD keys for movement and the mouse for looking around.
 
 2) Added a new ___GenerateRandom3DPoints___ function to generate random 3D points for the dust particles.
+
+3) Added a new ___DustCloud___ class which uses the ___PointMesh___ class to create a mesh of dust particles in the galaxy simulation. Implemented basic rendering of the dust particles using OpenGL.
