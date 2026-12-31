@@ -30,3 +30,4 @@ Now upon running the program we can see a sky full of background stars:
 
 1) Added third person free roaming camera functionality, with the help of _Camera.h++_ from LearnOpenGL.com. The camera can be controlled using the WASD keys for movement and the mouse for looking around.
 
+2) Added a new ___GenerateRandom3DPoints___ function to generate random 3D points for the dust particles.
