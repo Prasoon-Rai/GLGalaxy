@@ -7,8 +7,8 @@
 
 #include <glm/glm.hpp>
 
-inline float ScreenWidth = 640.0f;
-inline float ScreenHeight = 480.0f;
+inline float ScreenWidth = 1280.0f;
+inline float ScreenHeight = 720.0f;
 
 inline bool Quit = false;
 
