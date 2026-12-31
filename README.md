@@ -48,5 +48,3 @@ Now upon using the _GenerateRandom3DPointsInCircle_ function to render the point
 1) Added a new ___GenerateExponentialDisk___ function which generates points based on exponential disk density.
 
 2) Sent the current time from _main.c++_ to _dustVert.glsl_in order to calculate the rotation of each dust particle. 
-
-3) 

@@ -21,7 +21,7 @@ inline int backgroundStarCount = 1700;
 inline float backgroundStarMinDistance = 0.02f;
 
 // Dust variables
-inline int dustCount = 900;
+inline int dustCount = 10000;
 
 inline glm::mat4 model(1.0f);
 
