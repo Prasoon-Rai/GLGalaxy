@@ -33,3 +33,6 @@ Now upon running the program we can see a sky full of background stars:
 2) Added a new ___GenerateRandom3DPoints___ function to generate random 3D points for the dust particles.
 
 3) Added a new ___DustCloud___ class which uses the ___PointMesh___ class to create a mesh of dust particles in the galaxy simulation. Implemented basic rendering of the dust particles using OpenGL.
+
+Now this is what the simulation looks with random dust particles in a 3D space:
+
