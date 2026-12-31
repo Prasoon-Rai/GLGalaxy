@@ -58,3 +58,4 @@ Now here's what the simulation looks like at this stage:
 This is what the dust cloud looks now:
 
 <img width="800" height="471" alt="ScreenRecording2026-12-31at10 15 28PM-ezgif com-optimize" src="https://github.com/user-attachments/assets/136d8734-2ae4-4014-b057-ad9d17ba8911" />
+Looks amazing eh? Problem is that Archimedean spiral isn't the most accurate depiction, I will now switch to logarithmic spiral which looks much more realistic!
