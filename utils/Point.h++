@@ -14,4 +14,6 @@ std::vector<glm::vec2> GenerateRandomPointCoordinates(int number_of_point, float
 
 std::vector<glm::vec3> GenerateRandom3DPoints(int count, glm::vec3 worldMin, glm::vec3 worldMax);
 
+std::vector<glm::vec3> GenerateRandom3DPointsInCircle(int count, glm::vec3 axisRadius);
+
 #endif //GLGALAXY_POINT_H

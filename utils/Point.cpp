@@ -4,6 +4,10 @@
 
 #include "Point.h++"
 
+#include <numbers>
+
+#include "../globals.h++"
+
 std::vector<glm::vec2> GenerateRandomPointCoordinates(int number_of_point, float min_distance, glm::vec2 world_min, glm::vec2 world_max) {
     std::vector<glm::vec2> output; // the output vector
     output.reserve(number_of_point);
@@ -28,12 +32,35 @@ std::vector<glm::vec2> GenerateRandomPointCoordinates(int number_of_point, float
 }
 
 std::vector<glm::vec3> GenerateRandom3DPoints(int count, glm::vec3 worldMin, glm::vec3 worldMax) {
-    std::vector<glm::vec3> points;
-    points.reserve(count);
+    std::vector<glm::vec3> output;
+    output.reserve(count);
 
     for (int i = 0; i < count; i++) {
-        points.push_back(glm::linearRand(worldMin, worldMax));
+        output.push_back(glm::linearRand(worldMin, worldMax));
     }
 
-    return points;
+    return output;
+}
+
+std::vector<glm::vec3> GenerateRandom3DPointsInCircle(int count, glm::vec3 axisRadius) {
+    std::vector<glm::vec3> output;
+    output.reserve(count);
+
+    for (int i = 0; i < count; i++) {
+        float u = glm::linearRand(0.0f, 1.0f);
+        float v = glm::linearRand(0.0f, 1.0f);
+        float w = glm::linearRand(0.0f, 1.0f);
+
+        float r = u;
+        float theta = 2.0f * PI * v;
+        float phi = PI * w;
+
+        float x = axisRadius.x * r * glm::sin(phi) * glm::cos(theta);
+        float y = axisRadius.y * r * glm::sin(phi) * glm::sin(theta);
+        float z = axisRadius.z * r * glm::cos(phi);
+
+        output.push_back(glm::vec3(x, y, z));
+    }
+
+    return output;
 }

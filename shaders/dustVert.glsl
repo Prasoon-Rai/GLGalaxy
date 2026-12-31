@@ -9,5 +9,5 @@ uniform mat4 model;
 void main()
 {
     gl_Position = model * projection * view * vec4(position, 1.0);
-    gl_PointSize = 5.0;
+    gl_PointSize = 1.4f;
 }

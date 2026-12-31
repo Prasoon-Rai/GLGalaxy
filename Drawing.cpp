@@ -19,13 +19,15 @@ void BackgroundStars::Draw(const Shader& shader) const {
 }
 
 DustCloud::DustCloud(int count)
-    : Mesh(GenerateRandom3DPoints(
-        count,
-        glm::vec3(-1.0f),
-        glm::vec3(1.0f)
+    : Mesh(GenerateRandom3DPointsInCircle(
+        count, glm::vec3(1.0f, 0.3f, 1.0f)
         )) {}
 
 void DustCloud::Draw(const Shader &shader) const {
     shader.Use();
     Mesh.Draw();
 }
+
+// Temp:
+// glm::vec3(-1.0f, -0.18f, -1.0f),
+// glm::vec3(1.0f, 0.18f, 1.0f)
