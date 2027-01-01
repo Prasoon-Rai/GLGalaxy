@@ -115,6 +115,7 @@ void MainLoop(const BackgroundStars& background, const Shader& backgroundShader,
 
         // Send the current frame over to the vertex shader
         glUniform1f(glGetUniformLocation(dustShader.ID, "currentTime"), currentFrame);
+        glUniform1f(glGetUniformLocation(dustShader.ID, "dustcloudrotationSpeed"), dustcloudrotationSpeed);
 
         SetMatrices(dustShader.ID, model, view, projection);
         dust.Draw(dustShader); // Drawing dust

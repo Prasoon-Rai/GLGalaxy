@@ -3,9 +3,6 @@
 //
 
 #include "Point.h++"
-
-#include <numbers>
-
 #include "../globals.h++"
 
 std::vector<glm::vec2> GenerateRandomPointCoordinates(int number_of_point, float min_distance, glm::vec2 world_min, glm::vec2 world_max) {
@@ -90,7 +87,7 @@ std::vector<glm::vec3> GenerateExponentialDisk(int count, float hR, float hZ) {
     return output;
 }
 
-std::vector<glm::vec3> GenerateSpiralDisk(int count, int number_of_arms, float spiral_twist, float particle_spread, float hR, float hZ) {
+std::vector<glm::vec3> GenerateArchimedeanSpiralDisk(int count, int number_of_arms, float spiral_twist, float particle_spread, float hR, float hZ) {
     std::vector<glm::vec3> output;
     output.reserve(count);
 
@@ -105,6 +102,34 @@ std::vector<glm::vec3> GenerateSpiralDisk(int count, int number_of_arms, float s
         float scatter = glm::linearRand(-particle_spread, particle_spread);
 
         float theta = (2.0f * PI) / static_cast<float>(arm) + (spiral_twist * r) + scatter;
+
+        float sign = (glm::linearRand(0.0f, 1.0f) < 0.5f) ? -1.0f : 1.0f;
+        float y = sign * (-hZ * std::log(u3));
+
+        float x = r * glm::cos(theta);
+        float z = r * glm::sin(theta);
+
+        output.emplace_back(x, y, z);
+    }
+
+    return output;
+}
+
+std::vector<glm::vec3> GenerateLogarithmicSpiralDisk(int count, int number_of_arms, float pitch_angle, float particle_spread, float hR, float hZ) {
+    std::vector<glm::vec3> output;
+    output.reserve(count);
+
+    for (int i = 0; i < count; i++) {
+        float u1 = glm::linearRand(1e-6f, 1.0f);
+        float u2 = glm::linearRand(1e-6f, 1.0f);
+        float u3 = glm::linearRand(1e-6f, 1.0f);
+
+        float r = -hR * std::log(u1 * u2);
+
+        int arm = glm::linearRand(0, number_of_arms - 1);
+        float scatter = glm::linearRand(-particle_spread, particle_spread);
+
+        float theta = ((2.0f * PI / static_cast<float>(number_of_arms)) * arm) + (glm::log(r / hR) / glm::tan(glm::radians(pitch_angle))) + scatter;
 
         float sign = (glm::linearRand(0.0f, 1.0f) < 0.5f) ? -1.0f : 1.0f;
         float y = sign * (-hZ * std::log(u3));

@@ -7,12 +7,13 @@ uniform mat4 projection;
 uniform mat4 model;
 
 uniform float currentTime; // Taking in the current time as input
+uniform float dustcloudrotationSpeed;
 
 void main()
 {
     float r = sqrt((position.x * position.x) + (position.z * position.z));
 
-    float angular_v = (0.8f / (1.0f + r));
+    float angular_v = (-(0.8f / (1.0f + r))) * dustcloudrotationSpeed;
     float theta = angular_v * currentTime;
 
     float _x = position.x * cos(theta) - position.z * sin(theta);

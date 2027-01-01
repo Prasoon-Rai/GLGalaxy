@@ -19,8 +19,8 @@ void BackgroundStars::Draw(const Shader& shader) const {
 }
 
 DustCloud::DustCloud(int count)
-    : Mesh(GenerateSpiralDisk(
-        count, 2, 1.5f, 0.20, 0.9, 0.08
+    : Mesh(GenerateLogarithmicSpiralDisk(
+        count, 2, 35.0f, 0.60, 0.9, 0.08
         )) {}
 
 void DustCloud::Draw(const Shader &shader) const {
