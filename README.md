@@ -11,7 +11,7 @@ I will be aiming to create a simple 3D galaxy simulation using OpenGL and C++. T
 You need CMake 3.21 or newer, a C++20 compiler.
 
 ```bash
-git clone https://github.com/Prasoon-Rai/GLGalaxy.git
+git clone https://github.com/Prasoon-Rai/glGalaxy.git
 cd GLGalaxy
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
