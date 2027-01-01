@@ -64,5 +64,5 @@ Looks amazing eh? Problem is that Archimedean spiral isn't the most accurate dep
 4) Added a new __GenerateLogarithmicSpiralDisk__ function which now uses the logarithmic spiral to more accurately simulate dust clouds.
    Here's a look of the new simulation of dust clouds:
 
-   <img width="800" height="471" alt="ScreenRecording2027-01-01at12 22 55AM-ezgif com-optimize" src="https://github.com/user-attachments/assets/c99eaa95-cbb9-40f7-97d1-563750c217b2" />
+<img width="800" height="471" alt="ScreenRecording2027-01-01at12 22 55AM-ezgif com-optimize" src="https://github.com/user-attachments/assets/c99eaa95-cbb9-40f7-97d1-563750c217b2" />
 
