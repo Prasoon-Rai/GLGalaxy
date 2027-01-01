@@ -88,6 +88,9 @@ Heres what it looks like now:
 
 <img width="800" height="471" alt="ScreenRecording2027-01-01at3 12 57PM-ezgif com-optimize" src="https://github.com/user-attachments/assets/dd1cdd8f-f122-4f6b-bc4f-5c33739b2e17" />
 
+
 5) Next I went on to implement blending which made the scene look significantly better as it now adds the glow from each individual particle.
 
-Here's the look:
+6) I also gave each particle a random size to make the galaxy more natural with the help of _gl_VertexID_.
+
+Here's the new look of the simulation:
