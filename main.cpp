@@ -87,9 +87,10 @@ void Input() {
 }
 
 void MainLoop(const BackgroundStars& background, const Shader& backgroundShader, const DustCloud& dust, const Shader& dustShader, const GalacticBulge& bulge, const Shader& bulgeShader, const DiskStars& diskstars, const Shader& diskStarShader) {
-
     glEnable(GL_PROGRAM_POINT_SIZE);
-    glEnable(GL_DEPTH_TEST);
+    glEnable(GL_BLEND);
+    glBlendFunc(GL_ONE, GL_ONE);
+    glDisable(GL_DEPTH_TEST);
 
     while (!Quit) {
 

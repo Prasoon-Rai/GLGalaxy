@@ -21,5 +21,5 @@ void main()
     float _y = position.y;
 
     gl_Position = model * projection * view * vec4(_x, _y, _z, 1.0);
-    gl_PointSize = 8.0f;
+    gl_PointSize = 4.0f;
 }
