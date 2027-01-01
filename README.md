@@ -108,4 +108,4 @@ out to be. It looks sooo beautiful now.
 
 Here's a look:
 
-<img width="800" height="471" alt="ScreenRecording2027-01-01at6 45 31PM-ezgif com-optimize" src="https://github.com/user-attachments/assets/01b89a74-a50f-418a-ac6c-f4bcbe0a2a3d" />
+<img width="800" height="471" alt="ScreenRecording2027-01-01at6 45 31PM-ezgif com-optimize" src="https://github.com/user-attachments/assets/523379a0-0f5a-4859-9865-1db0ba559a95" />
