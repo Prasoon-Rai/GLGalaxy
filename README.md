@@ -81,3 +81,7 @@ This is what the simulations looks like now:
 Here's what the simulation looks like now:
 <img width="800" height="471" alt="ScreenRecording2027-01-01at2 40 24PM-ezgif com-optimize" src="https://github.com/user-attachments/assets/3c7ffb3b-b3ac-43ee-bc55-d9af3a407b2f" />
 
+3) Now I implemented __Procedural point sprites__ in the Fragment shader of each object to make each in individual particle circular.
+4) I then implemented __Gaussian falloff__ to make the particle softer on the edges.
+
+Heres what it looks like now:
