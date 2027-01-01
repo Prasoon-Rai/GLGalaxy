@@ -96,3 +96,15 @@ Heres what it looks like now:
 Here's the new look of the simulation:
 
 <img width="800" height="471" alt="main" src="https://github.com/user-attachments/assets/4c6fdc3e-219c-4f65-afda-59b00c724b61" />
+
+7) I added 2 more components to the galaxy, the H2 regions and Nebula.
+
+8) I used the ___GenerateLogarithmicSpiralDisk___ function to generate the nebula so that the nebula overlaps the dust arms of the galaxy.
+9) I again used the ___GenerateLogarithmicSpiralDisk___ function to generate the H2 regions so that the H2 regions stay on the arms of the galaxy.
+10) I also added rotation to the bulge of the galaxy and and changed its shape.
+
+Overall I am pretty satisfied with the way that the galaxy turned
+out to be. It looks sooo beautiful now.
+
+Here's a look:
+

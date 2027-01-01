@@ -22,6 +22,6 @@ std::vector<glm::vec3> GenerateArchimedeanSpiralDisk(int count, int number_of_ar
 
 std::vector<glm::vec3> GenerateLogarithmicSpiralDisk(int count, int number_of_arms, float pitch_angle, float particle_spread, float hR, float hZ);
 
-std::vector<glm::vec3> GenerateGalacticBulge(int count, float standard_deviation);
+std::vector<glm::vec3> GenerateGalacticBulge(int count, glm::vec3 standard_deviation);
 
 #endif //GLGALAXY_POINT_H

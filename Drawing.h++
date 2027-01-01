@@ -48,4 +48,23 @@ private:
     PointMesh Mesh;
 };
 
+class Nebula {
+public:
+    Nebula(int count);
+
+    void Draw(const Shader& shader) const;
+
+private:
+    PointMesh Mesh;
+};
+
+class H2Region {
+public:
+    H2Region(int count);
+
+    void Draw(const Shader& shader) const;
+
+private:
+    PointMesh Mesh;
+};
 #endif //GLGALAXY_DRAWING_H

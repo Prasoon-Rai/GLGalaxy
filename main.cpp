@@ -86,7 +86,7 @@ void Input() {
     if (state[SDL_SCANCODE_D]) camera.ProcessKeyboard(RIGHT, deltaTime);
 }
 
-void MainLoop(const BackgroundStars& background, const Shader& backgroundShader, const DustCloud& dust, const Shader& dustShader, const GalacticBulge& bulge, const Shader& bulgeShader, const DiskStars& diskstars, const Shader& diskStarShader) {
+void MainLoop(const BackgroundStars& background, const Shader& backgroundShader, const DustCloud& dust, const Shader& dustShader, const GalacticBulge& bulge, const Shader& bulgeShader, const DiskStars& diskstars, const Shader& diskStarShader, const Nebula& nebula, const Shader& NebulaShader, const H2Region& H2Region, const Shader& H2RegionShader) {
     glEnable(GL_PROGRAM_POINT_SIZE);
     glEnable(GL_BLEND);
     glBlendFunc(GL_ONE, GL_ONE);
@@ -113,15 +113,15 @@ void MainLoop(const BackgroundStars& background, const Shader& backgroundShader,
         background.Draw(backgroundShader); // Drawing background stars
 
         dustShader.Use();
-
         // Send the current frame over to the vertex shader
         glUniform1f(glGetUniformLocation(dustShader.ID, "currentTime"), currentFrame);
         glUniform1f(glGetUniformLocation(dustShader.ID, "dustcloudrotationSpeed"), dustcloudrotationSpeed);
-
         SetMatrices(dustShader.ID, model, view, projection);
         dust.Draw(dustShader); // Drawing dust
 
         bulgeShader.Use();
+        glUniform1f(glGetUniformLocation(bulgeShader.ID, "currentTime"), currentFrame);
+        glUniform1f(glGetUniformLocation(bulgeShader.ID, "bulgeRotationSpeed"), bulgeRotationSpeed);
         SetMatrices(bulgeShader.ID, model, view, projection);
         bulge.Draw(bulgeShader); // Drawing the galactic bulge
 
@@ -130,6 +130,18 @@ void MainLoop(const BackgroundStars& background, const Shader& backgroundShader,
         glUniform1f(glGetUniformLocation(diskStarShader.ID, "diskStarSpeed"), diskStarSpeed);
         SetMatrices(diskStarShader.ID, model, view, projection);
         diskstars.Draw(diskStarShader); // Drawing Disk stars
+
+        NebulaShader.Use();
+        glUniform1f(glGetUniformLocation(NebulaShader.ID, "currentTime"), currentFrame);
+        glUniform1f(glGetUniformLocation(NebulaShader.ID, "nebulaSpeed"), nebulaSpeed);
+        SetMatrices(NebulaShader.ID, model, view, projection);
+        nebula.Draw(NebulaShader);
+
+        H2RegionShader.Use();
+        glUniform1f(glGetUniformLocation(H2RegionShader.ID, "currentTime"), currentFrame);
+        glUniform1f(glGetUniformLocation(H2RegionShader.ID, "h2regionspeed"), h2regionspeed);
+        SetMatrices(H2RegionShader.ID, model, view, projection);
+        H2Region.Draw(H2RegionShader);
 
         SDL_GL_SwapWindow(GraphicsApplicationWindow);
     }
@@ -158,15 +170,24 @@ int main() {
             "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/diskStar.frag"
             );
 
+        Shader NebulaShader(
+            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/Nebula.vert",
+            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/Nebula.frag"
+            );
+
+        Shader H2RegionShader(
+            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/H2Region.vert",
+            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/H2Region.frag"
+            );
+
         BackgroundStars background(backgroundStarCount, backgroundStarMinDistance);
-
         DustCloud dust(dustCount);
-
         GalacticBulge bulge(bulgeCount);
-
         DiskStars diskstars(diskstarsCount);
+        Nebula nebula(NebulaCount);
+        H2Region H2Region(H2RegionCount);
 
-        MainLoop(background, backgroundShader, dust, dustShader, bulge, bulgeShader, diskstars, diskStarShader);
+        MainLoop(background, backgroundShader, dust, dustShader, bulge, bulgeShader, diskstars, diskStarShader, nebula, NebulaShader, H2Region, H2RegionShader);
     }
     SDL_GL_DeleteContext(OpenGLContext);
     SDL_DestroyWindow(GraphicsApplicationWindow);
