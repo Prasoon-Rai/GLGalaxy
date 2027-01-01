@@ -38,4 +38,14 @@ private:
     PointMesh Mesh;
 };
 
+class DiskStars {
+public:
+    DiskStars(int count);
+
+    void Draw(const Shader& shader) const;
+
+private:
+    PointMesh Mesh;
+};
+
 #endif //GLGALAXY_DRAWING_H

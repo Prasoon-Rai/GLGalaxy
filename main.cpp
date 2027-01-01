@@ -86,7 +86,7 @@ void Input() {
     if (state[SDL_SCANCODE_D]) camera.ProcessKeyboard(RIGHT, deltaTime);
 }
 
-void MainLoop(const BackgroundStars& background, const Shader& backgroundShader, const DustCloud& dust, const Shader& dustShader, const GalacticBulge& bulge, const Shader& bulgeShader) {
+void MainLoop(const BackgroundStars& background, const Shader& backgroundShader, const DustCloud& dust, const Shader& dustShader, const GalacticBulge& bulge, const Shader& bulgeShader, const DiskStars& diskstars, const Shader& diskStarShader) {
 
     glEnable(GL_PROGRAM_POINT_SIZE);
     glEnable(GL_DEPTH_TEST);
@@ -124,6 +124,12 @@ void MainLoop(const BackgroundStars& background, const Shader& backgroundShader,
         SetMatrices(bulgeShader.ID, model, view, projection);
         bulge.Draw(bulgeShader); // Drawing the galactic bulge
 
+        diskStarShader.Use();
+        glUniform1f(glGetUniformLocation(diskStarShader.ID, "currentTime"), currentFrame);
+        glUniform1f(glGetUniformLocation(diskStarShader.ID, "diskStarSpeed"), diskStarSpeed);
+        SetMatrices(diskStarShader.ID, model, view, projection);
+        diskstars.Draw(diskStarShader); // Drawing Disk stars
+
         SDL_GL_SwapWindow(GraphicsApplicationWindow);
     }
 }
@@ -146,13 +152,20 @@ int main() {
             "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/bulgeFrag.glsl"
             );
 
+        Shader diskStarShader(
+            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/diskStar.vert",
+            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/diskStar.frag"
+            );
+
         BackgroundStars background(backgroundStarCount, backgroundStarMinDistance);
 
         DustCloud dust(dustCount);
 
         GalacticBulge bulge(bulgeCount);
 
-        MainLoop(background, backgroundShader, dust, dustShader, bulge, bulgeShader);
+        DiskStars diskstars(diskstarsCount);
+
+        MainLoop(background, backgroundShader, dust, dustShader, bulge, bulgeShader, diskstars, diskStarShader);
     }
     SDL_GL_DeleteContext(OpenGLContext);
     SDL_DestroyWindow(GraphicsApplicationWindow);

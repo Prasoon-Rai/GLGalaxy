@@ -20,7 +20,7 @@ void BackgroundStars::Draw(const Shader& shader) const {
 
 DustCloud::DustCloud(int count)
     : Mesh(GenerateLogarithmicSpiralDisk(
-        count, 2, 35.0f, 0.60, 0.9, 0.08
+        count, 4, 35.0f, 0.60, 0.9, 0.08
         )) {}
 
 void DustCloud::Draw(const Shader &shader) const {
@@ -32,6 +32,14 @@ GalacticBulge::GalacticBulge(int count)
     : Mesh(GenerateGalacticBulge(count, 0.3f)) {}
 
 void GalacticBulge::Draw(const Shader &shader) const {
+    shader.Use();
+    Mesh.Draw();
+}
+
+DiskStars::DiskStars(int count)
+    : Mesh(GenerateExponentialDisk(count, 0.8, 0.08)) {}
+
+void DiskStars::Draw(const Shader &shader) const {
     shader.Use();
     Mesh.Draw();
 }

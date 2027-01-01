@@ -71,3 +71,11 @@ Looks amazing eh? Problem is that Archimedean spiral isn't the most accurate dep
 This is what the simulations looks like now:
 
 <img width="800" height="471" alt="ScreenRecording2027-01-01at2 00 00AM-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/e262bd92-5271-434f-854c-06f50cee39e8" />
+
+## Day 5 (2/1/27):
+
+1) Added a ___DiskStars___ class to generate a disk of stars around the galaxy which uses the existing ___GenerateExponentialDisk___ function to generate the stars. 
+
+2) Also made each individual particle circular to give it a more natural look.
+
+Here's what the simulation looks like now:
