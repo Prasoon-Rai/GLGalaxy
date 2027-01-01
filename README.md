@@ -108,7 +108,4 @@ out to be. It looks sooo beautiful now.
 
 Here's a look:
 
-https://github.com/user-attachments/assets/cee92956-5b77-47af-aaab-1f4b6f58fa82
-
-
-
+<img width="800" height="471" alt="ScreenRecording2027-01-01at6 45 31PM-ezgif com-optimize" src="https://github.com/user-attachments/assets/01b89a74-a50f-418a-ac6c-f4bcbe0a2a3d" />
