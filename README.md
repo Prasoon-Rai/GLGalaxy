@@ -85,4 +85,5 @@ Here's what the simulation looks like now:
 4) I then implemented __Gaussian falloff__ to make the particle softer on the edges.
 
 Heres what it looks like now:
+
 <img width="800" height="471" alt="ScreenRecording2027-01-01at3 12 57PM-ezgif com-optimize" src="https://github.com/user-attachments/assets/dd1cdd8f-f122-4f6b-bc4f-5c33739b2e17" />
