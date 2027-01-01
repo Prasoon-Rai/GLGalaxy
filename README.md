@@ -6,6 +6,26 @@ My main goal with this project is to learn OpenGL.
 
 I will be aiming to create a simple 3D galaxy simulation using OpenGL and C++. The project will involve rendering stars, planets, and other celestial objects, as well as implementing basic physics for their movement.
 
+## Building
+
+You need CMake 3.21 or newer, a C++20 compiler.
+
+```bash
+git clone https://github.com/Prasoon-Rai/GLGalaxy.git
+cd GLGalaxy
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+```
+
+Then run it:
+
+- **macOS / Linux:** `./build/GLGalaxy`
+- **Windows:** `build\Release\GLGalaxy.exe`
+
+On Linux, install SDL2 and OpenGL headers first, e.g. `sudo apt install libsdl2-dev libgl1-mesa-dev`.
+Shaders are loaded from the `shaders/` folder of the cloned repo, so keep the repo where you built it.s
+
+
 ## Progress
 
 ### Day 1 (26/12/2026):
