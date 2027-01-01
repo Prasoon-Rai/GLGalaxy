@@ -95,4 +95,4 @@ Heres what it looks like now:
 
 Here's the new look of the simulation:
 
-<img width="800" height="471" alt="ScreenRecording2027-01-01at2 40 24PM-ezgif com-optimize" src="https://github.com/user-attachments/assets/106e24ad-3d59-432b-8587-d8d17edc797f" />
+<img width="800" height="471" alt="main" src="https://github.com/user-attachments/assets/4c6fdc3e-219c-4f65-afda-59b00c724b61" />
