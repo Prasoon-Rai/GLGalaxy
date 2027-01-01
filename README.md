@@ -70,3 +70,4 @@ Looks amazing eh? Problem is that Archimedean spiral isn't the most accurate dep
 
 This is what the simulations looks like now:
 
+<img width="800" height="471" alt="ScreenRecording2027-01-01at2 00 00AM-ezgif com-video-to-gif-converter" src="https://github.com/user-attachments/assets/e262bd92-5271-434f-854c-06f50cee39e8" />
