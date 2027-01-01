@@ -94,3 +94,5 @@ Heres what it looks like now:
 6) I also gave each particle a random size to make the galaxy more natural with the help of _gl_VertexID_.
 
 Here's the new look of the simulation:
+
+<img width="800" height="471" alt="ScreenRecording2027-01-01at2 40 24PM-ezgif com-optimize" src="https://github.com/user-attachments/assets/106e24ad-3d59-432b-8587-d8d17edc797f" />
