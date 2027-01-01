@@ -4,6 +4,7 @@
 
 #include "Shader.h++"
 #include <fstream>
+#include <iostream>
 
 GLuint Shader::CompileShader(GLuint type, const std::string& source) {
     GLuint shaderObject = glCreateShader(type);
@@ -42,6 +43,8 @@ std::string Shader::LoadShaderAsString(const std::string& filename) {
             result += line + "\n";
         }
         myFile.close();
+    } else {
+        std::cerr << "Could not open shader file: " << filename << std::endl;
     }
 
     return result;

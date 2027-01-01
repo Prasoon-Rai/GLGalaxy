@@ -147,37 +147,37 @@ void MainLoop(const BackgroundStars& background, const Shader& backgroundShader,
     }
 }
 
-int main() {
+int main(int argc, char* argv[]) {
     InitializeProgram();
     {
         Shader backgroundShader(
-            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/backgroundVert.glsl",
-            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/backgroundFrag.glsl"
+            SHADER_DIR "backgroundVert.glsl",
+            SHADER_DIR "backgroundFrag.glsl"
         );
 
         Shader dustShader(
-            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/dustVert.glsl",
-            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/dustFrag.glsl"
+            SHADER_DIR "dustVert.glsl",
+            SHADER_DIR "dustFrag.glsl"
             );
 
         Shader bulgeShader(
-            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/bulgeVert.glsl",
-            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/bulgeFrag.glsl"
+            SHADER_DIR "bulgeVert.glsl",
+            SHADER_DIR "bulgeFrag.glsl"
             );
 
         Shader diskStarShader(
-            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/diskStar.vert",
-            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/diskStar.frag"
+            SHADER_DIR "diskStar.vert",
+            SHADER_DIR "diskStar.frag"
             );
 
         Shader NebulaShader(
-            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/Nebula.vert",
-            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/Nebula.frag"
+            SHADER_DIR "Nebula.vert",
+            SHADER_DIR "Nebula.frag"
             );
 
         Shader H2RegionShader(
-            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/H2Region.vert",
-            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/H2Region.frag"
+            SHADER_DIR "H2Region.vert",
+            SHADER_DIR "H2Region.frag"
             );
 
         BackgroundStars background(backgroundStarCount, backgroundStarMinDistance);
