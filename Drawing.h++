@@ -28,4 +28,14 @@ private:
     PointMesh Mesh;
 };
 
+class GalacticBulge {
+public:
+    GalacticBulge(int count);
+
+    void Draw(const Shader& shader) const;
+
+private:
+    PointMesh Mesh;
+};
+
 #endif //GLGALAXY_DRAWING_H

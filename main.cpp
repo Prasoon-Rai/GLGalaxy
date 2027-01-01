@@ -86,7 +86,7 @@ void Input() {
     if (state[SDL_SCANCODE_D]) camera.ProcessKeyboard(RIGHT, deltaTime);
 }
 
-void MainLoop(const BackgroundStars& background, const Shader& backgroundShader, const DustCloud& dust, const Shader& dustShader) {
+void MainLoop(const BackgroundStars& background, const Shader& backgroundShader, const DustCloud& dust, const Shader& dustShader, const GalacticBulge& bulge, const Shader& bulgeShader) {
 
     glEnable(GL_PROGRAM_POINT_SIZE);
     glEnable(GL_DEPTH_TEST);
@@ -120,6 +120,10 @@ void MainLoop(const BackgroundStars& background, const Shader& backgroundShader,
         SetMatrices(dustShader.ID, model, view, projection);
         dust.Draw(dustShader); // Drawing dust
 
+        bulgeShader.Use();
+        SetMatrices(bulgeShader.ID, model, view, projection);
+        bulge.Draw(bulgeShader); // Drawing the galactic bulge
+
         SDL_GL_SwapWindow(GraphicsApplicationWindow);
     }
 }
@@ -137,11 +141,18 @@ int main() {
             "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/dustFrag.glsl"
             );
 
+        Shader bulgeShader(
+            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/bulgeVert.glsl",
+            "/Users/prasoonrai/CLionProjects/GLGalaxy/shaders/bulgeFrag.glsl"
+            );
+
         BackgroundStars background(backgroundStarCount, backgroundStarMinDistance);
 
         DustCloud dust(dustCount);
 
-        MainLoop(background, backgroundShader, dust, dustShader);
+        GalacticBulge bulge(bulgeCount);
+
+        MainLoop(background, backgroundShader, dust, dustShader, bulge, bulgeShader);
     }
     SDL_GL_DeleteContext(OpenGLContext);
     SDL_DestroyWindow(GraphicsApplicationWindow);

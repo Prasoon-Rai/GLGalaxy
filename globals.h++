@@ -27,4 +27,7 @@ inline glm::mat4 model(1.0f);
 
 inline float dustcloudrotationSpeed = 0.5f;
 
+// Bulge variables
+inline int bulgeCount = 5000;
+
 #endif //GLGALAXY_GLOBALS_H

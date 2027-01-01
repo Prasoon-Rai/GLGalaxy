@@ -28,6 +28,14 @@ void DustCloud::Draw(const Shader &shader) const {
     Mesh.Draw();
 }
 
+GalacticBulge::GalacticBulge(int count)
+    : Mesh(GenerateGalacticBulge(count, 0.3f)) {}
+
+void GalacticBulge::Draw(const Shader &shader) const {
+    shader.Use();
+    Mesh.Draw();
+}
+
 // Temp:
 // glm::vec3(-1.0f, -0.18f, -1.0f),
 // glm::vec3(1.0f, 0.18f, 1.0f)

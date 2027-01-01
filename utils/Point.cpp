@@ -142,3 +142,14 @@ std::vector<glm::vec3> GenerateLogarithmicSpiralDisk(int count, int number_of_ar
 
     return output;
 }
+
+std::vector<glm::vec3> GenerateGalacticBulge(int count, float standard_deviation) {
+    std::vector<glm::vec3> output;
+    output.reserve(count);
+
+    for (int i = 0; i < count; i++) {
+        output.push_back(glm::gaussRand(glm::vec3(0.0f), glm::vec3(1.0f) * standard_deviation));
+    }
+
+    return output;
+}

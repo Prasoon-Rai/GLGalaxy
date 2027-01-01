@@ -66,3 +66,4 @@ Looks amazing eh? Problem is that Archimedean spiral isn't the most accurate dep
 
 <img width="800" height="471" alt="ScreenRecording2027-01-01at12 22 55AM-ezgif com-optimize" src="https://github.com/user-attachments/assets/c99eaa95-cbb9-40f7-97d1-563750c217b2" />
 
+5) Added a new ___GenerateGalacticBulge___ function to generate the points for the galactic bulge in center of the galaxy.
