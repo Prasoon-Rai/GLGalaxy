@@ -9,8 +9,14 @@ uniform mat4 model;
 uniform float currentTime; // Taking in the current time as input
 uniform float diskStarSpeed;
 
+float hash(float n) {
+    return fract(sin(n) * 43758.5453123);
+}
+
 void main()
 {
+    float randomValue = hash(float(gl_VertexID));
+
     float r = sqrt((position.x * position.x) + (position.z * position.z));
 
     float angular_v = (-(0.8f / (1.0f + r))) * diskStarSpeed;
@@ -21,5 +27,5 @@ void main()
     float _y = position.y;
 
     gl_Position = model * projection * view * vec4(_x, _y, _z, 1.0);
-    gl_PointSize = 4.0f;
+    gl_PointSize = mix(1.0, 4.0, randomValue);
 }
