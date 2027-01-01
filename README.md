@@ -53,6 +53,16 @@ Now here's what the simulation looks like at this stage:
 
 <img width="800" height="471" alt="ScreenRecording2026-12-31at7 45 36PM-ezgif com-optimize" src="https://github.com/user-attachments/assets/91e90b1d-ee2a-4516-8233-428eb1243f8a" />
 
-3) Added a new ___GenerateSpiralDisk___ function which helps generate the dust cloud points in a __Archimedean spiral__.
+3) Added a new ___GenerateArchimedeanSpiralDisk___ function which helps generate the dust cloud points in a __Archimedean spiral__.
 
 This is what the dust cloud looks now:
+
+<img width="800" height="471" alt="ScreenRecording2026-12-31at10 15 28PM-ezgif com-optimize" src="https://github.com/user-attachments/assets/136d8734-2ae4-4014-b057-ad9d17ba8911" />
+
+Looks amazing eh? Problem is that Archimedean spiral isn't the most accurate depiction, I will now switch to logarithmic spiral which looks much more realistic!
+
+4) Added a new __GenerateLogarithmicSpiralDisk__ function which now uses the logarithmic spiral to more accurately simulate dust clouds.
+   Here's a look of the new simulation of dust clouds:
+
+<img width="800" height="471" alt="ScreenRecording2027-01-01at12 22 55AM-ezgif com-optimize" src="https://github.com/user-attachments/assets/c99eaa95-cbb9-40f7-97d1-563750c217b2" />
+
