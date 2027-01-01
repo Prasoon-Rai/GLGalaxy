@@ -21,6 +21,26 @@ if(NOT SDL2_FOUND)
     FetchContent_MakeAvailable(SDL2)
 endif()
 
+find_package(SDL2_mixer CONFIG QUIET)
+if(NOT SDL2_mixer_FOUND)
+    message(STATUS "SDL2_mixer not found on this system: downloading it")
+    include(FetchContent)
+    FetchContent_Declare(SDL2_mixer
+            GIT_REPOSITORY https://github.com/libsdl-org/SDL_mixer.git
+            GIT_TAG        release-2.8.0
+            GIT_SHALLOW    TRUE)
+    set(SDL2MIXER_VENDORED ON CACHE BOOL "" FORCE)
+    set(SDL2MIXER_MP3_DRMP3 ON CACHE BOOL "" FORCE)
+    set(SDL2MIXER_FLAC OFF CACHE BOOL "" FORCE)
+    set(SDL2MIXER_OGG OFF CACHE BOOL "" FORCE)
+    set(SDL2MIXER_OPUS OFF CACHE BOOL "" FORCE)
+    set(SDL2MIXER_MOD OFF CACHE BOOL "" FORCE)
+    set(SDL2MIXER_MIDI OFF CACHE BOOL "" FORCE)
+    set(SDL2MIXER_WAVPACK OFF CACHE BOOL "" FORCE)
+    set(SDL2MIXER_SAMPLES OFF CACHE BOOL "" FORCE)
+    FetchContent_MakeAvailable(SDL2_mixer)
+endif()
+
 add_executable(GLGalaxy
         main.cpp
         src/glad.c
@@ -43,7 +63,8 @@ target_include_directories(GLGalaxy PRIVATE
 
 # Where the program loads its shaders from, so no path is hardcoded in the code.
 target_compile_definitions(GLGalaxy PRIVATE
-        SHADER_DIR="${CMAKE_CURRENT_SOURCE_DIR}/shaders/")
+        SHADER_DIR="${CMAKE_CURRENT_SOURCE_DIR}/shaders/"
+        MUSIC_DIR="${CMAKE_CURRENT_SOURCE_DIR}/music/")
 
 # SDL2main provides the real entry point on Windows.
 if(TARGET SDL2::SDL2main)
@@ -52,6 +73,7 @@ endif()
 
 target_link_libraries(GLGalaxy PRIVATE
         SDL2::SDL2
+        SDL2_mixer::SDL2_mixer
         OpenGL::GL
 )
 

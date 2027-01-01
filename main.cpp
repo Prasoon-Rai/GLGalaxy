@@ -3,12 +3,14 @@
 #include <glad/glad.h>
 #include "globals.h++"
 #include "camera/Camera.h++"
+#include <SDL2/SDL_mixer.h>
 
 #include "Drawing.h++"
 #include "shaders/handeling/Shader.h++"
 
 SDL_Window*     GraphicsApplicationWindow = nullptr;
 SDL_GLContext   OpenGLContext = nullptr;
+Mix_Music* BackgroundMusic = nullptr;
 
 float deltaTime = 0.0f;
 float lastFrame = 0.0f;
@@ -21,6 +23,22 @@ void InitializeProgram() {
         std::cout << "SDL2 failed to load" << std::endl;
         exit(1);
     } else { std::cout << "SDL2 loaded sucessfully" << std::endl; }
+
+    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_AUDIO) < 0) {
+        std::cout << "SDL2 failed to load: " << SDL_GetError() << std::endl;
+        exit(1);
+    } else { std::cout << "SDL2 loaded successfully" << std::endl; }
+
+    if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
+        std::cout << "SDL_mixer failed to initialize: " << Mix_GetError() << std::endl;
+    } else {
+        BackgroundMusic = Mix_LoadMUS(MUSIC_DIR "background_music.mp3");
+        if (!BackgroundMusic) {
+            std::cout << "Failed to load MP3: " << Mix_GetError() << std::endl;
+        } else {
+            Mix_PlayMusic(BackgroundMusic, -1);
+        }
+    }
 
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 4);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 1);
@@ -189,6 +207,8 @@ int main(int argc, char* argv[]) {
 
         MainLoop(background, backgroundShader, dust, dustShader, bulge, bulgeShader, diskstars, diskStarShader, nebula, NebulaShader, H2Region, H2RegionShader);
     }
+    Mix_FreeMusic(BackgroundMusic);
+    Mix_CloseAudio();
     SDL_GL_DeleteContext(OpenGLContext);
     SDL_DestroyWindow(GraphicsApplicationWindow);
     SDL_Quit();
