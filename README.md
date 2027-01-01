@@ -79,3 +79,5 @@ This is what the simulations looks like now:
 2) Also made each individual particle circular to give it a more natural look.
 
 Here's what the simulation looks like now:
+<img width="800" height="471" alt="ScreenRecording2027-01-01at2 40 24PM-ezgif com-optimize" src="https://github.com/user-attachments/assets/3c7ffb3b-b3ac-43ee-bc55-d9af3a407b2f" />
+
